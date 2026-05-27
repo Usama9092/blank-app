@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: blank-app-streamlit
+    name: hrd-erp-psbureau
     env: docker
     repo: https://github.com/Usama9092/blank-app
     region: oregon
