@@ -1,1 +1,6 @@
-streamlit
+streamlit>=1.26.0
+pandas>=2.0.0
+openpyxl
+python-docx
+python-pptx
+PyPDF2
