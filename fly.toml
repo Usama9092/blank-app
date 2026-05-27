@@ -1,0 +1,8 @@
+[app]
+  name = "blank-app-autodeploy"
+
+[build]
+  image = ""
+
+[env]
+  PORT = "8501"
