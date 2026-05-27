@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: blank-app-streamlit
+    env: docker
+    repo: https://github.com/Usama9092/blank-app
+    region: oregon
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 8501

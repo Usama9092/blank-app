@@ -1,24 +1,26 @@
-This repository contains a Streamlit app served on port 8501. To run it as an always-on, public service you can deploy the included Docker image to a cloud host.
+This repository contains a Streamlit app served on port 8501. Deploy it as an always-on, public service on **Render.com** (free tier, no API token required).
 
-Recommended options (no code changes needed):
+## Deploy to Render (Recommended)
 
-- Fly.io (recommended for small apps): fast, "always-on" apps. Install `flyctl`, then from this repo:
+1. Go to [https://render.com](https://render.com) and sign in with GitHub.
+2. Click **+ New** → **Web Service**.
+3. Connect this repository (`Usama9092/blank-app`).
+4. Render will auto-detect `render.yaml` and use the Dockerfile.
+5. Click **Deploy**.
 
-```bash
-flyctl launch --name my-streamlit-app --port 8501
-# follow prompts (use the Dockerfile)
-flyctl deploy
-```
+Your app will start on Render and get a public URL (e.g., `https://blank-app-streamlit.onrender.com`). It will auto-redeploy on every push to `main`.
 
-- Render / Railway: connect your GitHub repo to Render or Railway and use the provided `Procfile` or `Dockerfile`. Note: free Render services may sleep after inactivity; paid plans keep apps always-on.
-
-Quick local Docker test:
+## Local Docker Test
 
 ```bash
 docker build -t streamlit-app .
 docker run -p 8501:8501 streamlit-app
 ```
 
-If you want, I can:
-- create a `fly.toml` and run `flyctl` (requires your Fly account token), or
-- create a GitHub Action to auto-deploy to a provider (requires provider/secret access).
+Visit `http://localhost:8501` in your browser.
+
+## Alternative Deployments
+
+- **Fly.io**: Requires `FLY_API_TOKEN` secret (uses `.github/workflows/deploy-fly.yml`).
+- **Railway / Heroku**: Connect GitHub repo directly.
+- **Local systemd**: Keep the app running on your machine with a system service.
